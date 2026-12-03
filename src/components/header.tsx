@@ -2,6 +2,7 @@
 
 import { API_BASE_URL } from "@/lib/api-config";
 import api from "@/lib/api";
+import { clearMemoryToken } from "@/lib/tokenStore";
 import Image from "next/image";
 import Link from "next/link";
 import useAuth from "@/hooks/useAuth";
@@ -162,6 +163,9 @@ export default function Header() {
     } catch (error) {
       console.error("Logout error:", error);
     } finally {
+      // The access token also lives in sessionStorage (restored on reload), so
+      // it must be cleared too or the app silently signs the user back in.
+      clearMemoryToken();
       localStorage.clear();
       window.location.href = "/";
     }
