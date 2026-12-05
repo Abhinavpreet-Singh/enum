@@ -70,6 +70,12 @@ CREATE INDEX IF NOT EXISTS "organization_otp_verifications_expiresAt_idx"
   ON "organization_otp_verifications" ("expiresAt");
 
 -- ─── Leaderboard ─────────────────────────────────────────────────────────────
+-- The privacy columns were originally applied via `prisma db push`, so a fresh
+-- database never gets them from 0001. Add them idempotently before indexing.
+ALTER TABLE "users" ADD COLUMN IF NOT EXISTS "profile_public" BOOLEAN NOT NULL DEFAULT true;
+ALTER TABLE "users" ADD COLUMN IF NOT EXISTS "show_on_leaderboard" BOOLEAN NOT NULL DEFAULT true;
+ALTER TABLE "users" ADD COLUMN IF NOT EXISTS "show_activity_stats" BOOLEAN NOT NULL DEFAULT true;
+
 CREATE INDEX IF NOT EXISTS "users_show_on_leaderboard_xp_idx"
   ON "users" ("show_on_leaderboard", "xp");
 
